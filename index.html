@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <title>AERON VANTAGE X100 | VTOL ISR Aircraft</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="AERON VANTAGE X100 – long-endurance VTOL ISR aircraft for government, defense, and public safety operations."
+  />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Futuristic background grid + animated gradient */
+    .bg-grid-future {
+      background-image:
+        linear-gradient(rgba(148,163,184,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148,163,184,0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+      position: relative;
+    }
+    .bg-grid-future::before {
+      content: "";
+      position: fixed;
+      inset: -40%;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(45,212,191,0.25), transparent 50%),
+        radial-gradient(circle at 90% 100%, rgba(56,189,248,0.25), transparent 55%),
+        radial-gradient(circle at 50% 50%, rgba(129,140,248,0.2), transparent 50%);
+      mix-blend-mode: screen;
+      opacity: 0.7;
+      z-index: -1;
+      animation: bg-pulse 16s infinite alternate ease-in-out;
+    }
+
+    /* Slow breathing glow */
+    @keyframes bg-pulse {
+      0% { transform: scale(1) translate3d(0,0,0); opacity: 0.55; }
+      50% { transform: scale(1.05) translate3d(-10px, 10px, 0); opacity: 0.8; }
+      100% { transform: scale(1.1) translate3d(10px, -10px, 0); opacity: 0.6; }
+    }
+
+    /* Subtle scan-line overlay for hero */
+    .scan-overlay::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(15,23,42,0),
+        rgba(15,23,42,0) 2px,
+        rgba(15,23,42,0.35) 3px
+      );
+      mix-blend-mode: soft-light;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    /* Hologram card hover */
+    .holo-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .holo-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: conic-gradient(
+        from 0deg,
+        rgba(34,211,238,0.2),
+        rgba(59,130,246,0.2),
+        rgba(16,185,129,0.2),
+        rgba(34,211,238,0.2)
+      );
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .holo-card:hover::before {
+      opacity: 0.6;
+    }
+
+    /* Tiny scanning bar */
+    .scan-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #22d3ee, transparent);
+      opacity: 0.7;
+      animation: scan-move 3s linear infinite;
+    }
+    @keyframes scan-move {
+      0% { transform: translateY(-5%); }
+      50% { transform: translateY(105%); }
+      100% { transform: translateY(-5%); }
+    }
+
+    /* Floating orb */
+    .floating-orb {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #e5e7eb, #22d3ee);
+      filter: blur(2px);
+      opacity: 0.24;
+      animation: float-orb 18s infinite ease-in-out;
+    }
+    @keyframes float-orb {
+      0% { transform: translate3d(-40px, 40px, 0) scale(1); }
+      50% { transform: translate3d(40px, -20px, 0) scale(1.08); }
+      100% { transform: translate3d(-40px, 10px, 0) scale(0.98); }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased bg-grid-future">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/70 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-3">
+        <div class="relative h-9 w-9 rounded-xl bg-slate-900 border border-cyan-400/50">
+          <div class="floating-orb -top-10 -left-8 hidden md:block"></div>
+          <div class="absolute inset-[3px] rounded-xl bg-gradient-to-br from-cyan-400 via-emerald-400 to-indigo-500 opacity-80"></div>
+        </div>
+        <div>
+          <div class="text-[10px] tracking-[0.28em] text-cyan-300/80 uppercase">
+            AERON SYSTEMS
+          </div>
+          <div class="text-sm font-semibold text-slate-50">
+            VANTAGE X100 VTOL ISR
+          </div>
+        </div>
+      </div>
+      <div class="hidden items-center gap-7 text-[11px] text-slate-200 md:flex">
+        <a href="#platform" class="hover:text-cyan-300">Platform</a>
+        <a href="#video-demo" class="hover:text-cyan-300">AI Demo</a>
+        <a href="#payloads" class="hover:text-cyan-300">Payloads</a>
+        <a href="#specs" class="hover:text-cyan-300">Specs</a>
+        <a href="#missions" class="hover:text-cyan-300">Missions</a>
+        <a href="#contact" class="rounded-full border border-cyan-400/70 px-4 py-1 text-[11px] text-cyan-200 hover:bg-cyan-400 hover:text-slate-950 transition">
+          Request Briefing
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden border-b border-slate-800/60 scan-overlay">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(59,130,246,0.2),_transparent_60%),radial-gradient(circle_at_bottom,_rgba(16,185,129,0.24),_transparent_55%)] mix-blend-soft-light"></div>
+
+    <div class="relative mx-auto flex max-w-6xl flex-col gap-10 px-4 py-16 lg:flex-row lg:items-center lg:py-20">
+      <!-- TEXT -->
+      <div class="max-w-xl space-y-6">
+        <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/60 bg-slate-900/80 px-4 py-1 text-[10px] font-medium uppercase tracking-[0.3em] text-emerald-200/90">
+          ISR-READY • VTOL • LONG ENDURANCE
+          <span class="h-1 w-1 rounded-full bg-emerald-300 shadow-[0_0_8px_#34d399]"></span>
+        </div>
+        <h1 class="text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl lg:text-5xl">
+          AERON VANTAGE X100
+        </h1>
+        <p class="text-sm text-slate-300 sm:text-[15px]">
+          A long-endurance <span class="font-semibold text-cyan-300">VTOL ISR aircraft</span> engineered for 
+          persistent intelligence, surveillance, and reconnaissance across contested and complex airspace.
+          Drone agility. Fixed-wing range. Government-grade security.
+        </p>
+
+        <div class="grid gap-4 text-[11px] text-slate-200 sm:grid-cols-3 sm:text-xs">
+          <div class="holo-card rounded-xl border border-slate-700/80 bg-slate-900/70 p-3">
+            <div class="text-[10px] uppercase tracking-wide text-slate-400">Endurance</div>
+            <div class="text-lg font-semibold text-cyan-300">8+ hrs</div>
+            <div class="text-[10px] text-slate-400">Persistent on-station ISR</div>
+          </div>
+          <div class="holo-card rounded-xl border border-slate-700/80 bg-slate-900/70 p-3">
+            <div class="text-[10px] uppercase tracking-wide text-slate-400">Range</div>
+            <div class="text-lg font-semibold text-cyan-300">120 km</div>
+            <div class="text-[10px] text-slate-400">Encrypted C2 & video link</div>
+          </div>
+          <div class="holo-card rounded-xl border border-slate-700/80 bg-slate-900/70 p-3">
+            <div class="text-[10px] uppercase tracking-wide text-slate-400">Payload</div>
+            <div class="text-lg font-semibold text-cyan-300">Up to 4 kg</div>
+            <div class="text-[10px] text-slate-400">EO/IR, LiDAR, SAR, SIGINT</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href="#video-demo"
+            class="rounded-full bg-cyan-400 px-5 py-2 text-xs font-semibold text-slate-950 shadow-[0_0_25px_rgba(34,211,238,0.7)] hover:bg-cyan-300 transition"
+          >
+            Watch AI Platform Demo
+          </a>
+          <a
+            href="#contact"
+            class="text-xs text-slate-300 hover:text-cyan-300"
+          >
+            Schedule a secure capability briefing →
+          </a>
+        </div>
+
+        <p class="pt-2 text-[10px] text-slate-500">
+          NATO-compatible ground control · ITAR-conscious architecture · Ready for classified payload integration under controlled programs.
+        </p>
+      </div>
+
+      <!-- AIRCRAFT / HUD BLOCK -->
+      <div class="relative flex flex-1 items-center justify-center">
+        <div class="pointer-events-none absolute -inset-24 bg-[radial-gradient(circle,_rgba(34,211,238,0.25),_transparent_55%)] blur-3xl opacity-80"></div>
+        <div class="relative w-full max-w-md rounded-[24px] border border-cyan-400/40 bg-slate-950/70 p-4 shadow-[0_0_50px_rgba(34,211,238,0.35)]">
+          <div class="flex items-center justify-between text-[10px] text-cyan-100/80">
+            <span>Mission HUD • VX-ISR/VTOL</span>
+            <span class="flex items-center gap-1">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_7px_#34d399]"></span>
+              LINK LIVE
+            </span>
+          </div>
+          <div class="mt-3 relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-700 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 flex items-center justify-center">
+            <!-- scanning bar -->
+            <div class="scan-bar"></div>
+            <!-- Replace this block with a real render later if you want -->
+            <div class="relative w-[88%]">
+              <!-- Body -->
+              <div class="mx-auto h-9 rounded-full bg-slate-100/90 shadow-[0_0_32px_rgba(148,163,184,0.6)]"></div>
+              <!-- Wings -->
+              <div class="absolute left-1/2 top-1/2 h-2.5 w-[165%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-slate-300/90 shadow-[0_0_22px_rgba(148,163,184,0.7)]"></div>
+              <!-- Tail -->
+              <div class="absolute right-[8%] top-[42%] h-7 w-2.5 rounded bg-slate-300/90 rotate-6 shadow-[0_0_16px_rgba(148,163,184,0.7)]"></div>
+              <!-- Rotors -->
+              <div class="absolute -left-5 top-[38%] h-9 w-9 rounded-full border border-cyan-300/70">
+                <div class="absolute inset-[6px] rounded-full border border-cyan-100/90 border-dashed animate-pulse"></div>
+              </div>
+              <div class="absolute -right-5 top-[38%] h-9 w-9 rounded-full border border-cyan-300/70">
+                <div class="absolute inset-[6px] rounded-full border border-cyan-100/90 border-dashed animate-pulse"></div>
+              </div>
+            </div>
+
+            <!-- HUD overlay -->
+            <div class="pointer-events-none absolute inset-0 flex flex-col justify-between text-[9px] text-cyan-100/70">
+              <div class="flex justify-between p-2">
+                <span>ALT: 4,320 ft</span>
+                <span>SPD: 72 kts</span>
+              </div>
+              <div class="flex justify-between p-2">
+                <span>MODE: AUTO ISR</span>
+                <span>BATT: 76%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 grid grid-cols-2 gap-3 text-[10px] text-slate-200">
+            <div>
+              <div class="text-[9px] uppercase tracking-wide text-slate-400">Configuration</div>
+              <div class="font-semibold">Hybrid VTOL / Fixed-Wing</div>
+            </div>
+            <div>
+              <div class="text-[9px] uppercase tracking-wide text-slate-400">Mission Role</div>
+              <div class="font-semibold">ISR • Mapping • Overwatch</div>
+            </div>
+            <div>
+              <div class="text-[9px] uppercase tracking-wide text-slate-400">Encryption</div>
+              <div class="font-semibold">AES-256 + key rotation</div>
+            </div>
+            <div>
+              <div class="text-[9px] uppercase tracking-wide text-slate-400">Launch Footprint</div>
+              <div class="font-semibold">No runway • VTOL pad only</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI VIDEO DEMO -->
+  <section id="video-demo" class="border-b border-slate-800/70 bg-slate-950/90">
+    <div class="mx-auto max-w-6xl px-4 py-14">
+      <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-xl font-semibold text-slate-50 sm:text-2xl">
+            AI Concept Demo — VANTAGE X100 in Operation
+          </h2>
+          <p class="mt-1 text-[11px] text-slate-400">
+            The following AI-generated visualization illustrates a representative configuration of the AERON VANTAGE X100
+            conducting VTOL launch, transition to fixed-wing flight, and ISR orbit.
+          </p>
+        </div>
+        <div class="text-[10px] text-slate-500">
+          Replace the video source below with your final AI render (.mp4 / .webm).
+        </div>
+      </div>
+
+      <div class="relative overflow-hidden rounded-3xl border border-cyan-400/40 bg-slate-950/80 shadow-[0_0_45px_rgba(34,211,238,0.55)]">
+        <!-- Futuristic frame -->
+        <div class="flex items-center justify-between border-b border-slate-800/70 bg-slate-900/80 px-4 py-2 text-[10px] text-slate-300">
+          <div class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+            <span>SIM_FEED • VX100_DEMO-01.AI</span>
+          </div>
+          <div class="flex gap-1">
+            <span class="h-1.5 w-4 rounded-full bg-slate-600"></span>
+            <span class="h-1.5 w-4 rounded-full bg-slate-600"></span>
+            <span class="h-1.5 w-4 rounded-full bg-cyan-400"></span>
+          </div>
+        </div>
+
+        <!-- VIDEO -->
+        <div class="relative bg-black">
+          <video
+            class="aspect-video w-full"
+            controls
+            playsinline
+            poster="https://dummyimage.com/1600x900/020617/22d3ee&text=VANTAGE+X100+AI+DEMO+PLACEHOLDER"
+          >
+            <source src="aeron-vantage-x100-demo.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+
+          <!-- HUD overlay borders -->
+          <div class="pointer-events-none absolute inset-0 flex flex-col justify-between text-[9px] text-cyan-100/80">
+            <div class="flex justify-between p-2">
+              <span>CAM: EO / IR FUSION</span>
+              <span>TRACKS: 03</span>
+            </div>
+            <div class="flex justify-between p-2">
+              <span>LOITER: 7,200 ft AGL</span>
+              <span>LINK: SECURE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM -->
+  <section id="platform" class="border-b border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-6xl px-4 py-14 lg:py-18">
+      <div class="grid gap-10 md:grid-cols-[1.3fr_1fr]">
+        <div class="space-y-4">
+          <h2 class="text-xl font-semibold text-slate-50 sm:text-2xl">
+            A flexible VTOL ISR platform for government and enterprise.
+          </h2>
+          <p class="text-sm text-slate-300">
+            The VANTAGE X100 bridges the gap between small quadcopters and
+            manned aviation. Designed for rapid deployment, long-range
+            intelligence, and persistent surveillance, it delivers ISR
+            capabilities without the footprint, cost, or complexity of
+            manned assets.
+          </p>
+          <div class="grid gap-4 text-sm text-slate-200 sm:grid-cols-2">
+            <div class="holo-card rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+              <div class="mb-1 text-[11px] font-semibold uppercase tracking-wide text-cyan-300">
+                Rapid Deployment
+              </div>
+              <p class="text-[11px] text-slate-300">
+                Two-person setup in under 10 minutes. No runway, catapult, or
+                arresting gear required. VTOL launch and recovery from
+                unprepared sites.
+              </p>
+            </div>
+            <div class="holo-card rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+              <div class="mb-1 text-[11px] font-semibold uppercase tracking-wide text-cyan-300">
+                Autonomous Operations
+              </div>
+              <p class="text-[11px] text-slate-300">
+                Plan complex flight paths, geofenced loiter, and multi-target
+                routes via an intuitive mission planner. Return-to-home and
+                automatic contingency behaviors built in.
+              </p>
+            </div>
+            <div class="holo-card rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+              <div class="mb-1 text-[11px] font-semibold uppercase tracking-wide text-cyan-300">
+                Secure & Encrypted
+              </div>
+              <p class="text-[11px] text-slate-300">
+                AES-256 encrypted links with frequency agility and
+                anti-jamming profiles for contested RF environments.
+              </p>
+            </div>
+            <div class="holo-card rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+              <div class="mb-1 text-[11px] font-semibold uppercase tracking-wide text-cyan-300">
+                Modular Payload Bay
+              </div>
+              <p class="text-[11px] text-slate-300">
+                Open architecture payload bay allows EO/IR, LiDAR, SAR, and
+                custom sensors to be integrated without redesigning the airframe.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Use-cases mini list -->
+        <div class="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+          <h3 class="text-sm font-semibold text-slate-100">
+            Built for mission-critical roles
+          </h3>
+          <ul class="space-y-2 text-[11px] text-slate-300">
+            <li>• Border surveillance & coastal patrol</li>
+            <li>• Intelligence, surveillance & reconnaissance (ISR)</li>
+            <li>• Wildfire detection & incident command overview</li>
+            <li>• Disaster assessment & search and rescue support</li>
+            <li>• Critical infrastructure & pipeline monitoring</li>
+            <li>• Perimeter & convoy overwatch</li>
+          </ul>
+          <p class="pt-2 text-[10px] text-slate-500">
+            Contact us for agency-specific configurations and tailored payload packages.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAYLOADS -->
+  <section id="payloads" class="border-b border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-6xl px-4 py-14">
+      <div class="mb-6 flex items-end justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-semibold text-slate-50 sm:text-2xl">
+            Payloads for every mission profile.
+          </h2>
+          <p class="mt-1 text-[11px] text-slate-400">
+            Standard and advanced payloads ready out-of-the-box, with room for classified integrations.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="holo-card rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-cyan-300">
+            EO/IR Gimbal
+          </div>
+          <p class="mt-2 text-[11px] text-slate-300">
+            4K daylight sensor plus cooled thermal channel for night operations and smoke penetration.
+            Continuous zoom, scene tracking, and on-board stabilization.
+          </p>
+          <ul class="mt-3 space-y-1 text-[10px] text-slate-400">
+            <li>• 4K/60p EO + 640×512 IR</li>
+            <li>• Target lock & auto-tracking</li>
+            <li>• Laser rangefinder optional</li>
+          </ul>
+        </div>
+
+        <div class="holo-card rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-cyan-300">
+            Mapping & LiDAR
+          </div>
+          <p class="mt-2 text-[11px] text-slate-300">
+            Survey-grade mapping payloads for corridor and area mapping with centimeter-level accuracy.
+          </p>
+          <ul class="mt-3 space-y-1 text-[10px] text-slate-400">
+            <li>• LiDAR or RGB survey module</li>
+            <li>• RTK/PPK support</li>
+            <li>• Ideal for infrastructure & terrain</li>
+          </ul>
+        </div>
+
+        <div class="holo-card rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-cyan-300">
+            Custom & Classified
+          </div>
+          <p class="mt-2 text-[11px] text-slate-300">
+            Open architecture bay allows integration of SIGINT, comms relay, or customer-provided payloads under
+            controlled programs.
+          </p>
+          <ul class="mt-3 space-y-1 text-[10px] text-slate-400">
+            <li>• Open electrical & data interfaces</li>
+            <li>• Vendor-neutral design</li>
+            <li>• Engineering support available</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section id="specs" class="border-b border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-6xl px-4 py-14">
+      <h2 class="text-xl font-semibold text-slate-50 sm:text-2xl">
+        Technical Specifications
+      </h2>
+      <p class="mt-1 text-[11px] text-slate-400">
+        Representative specifications for the VANTAGE X100 baseline configuration. Final specs may vary by payload and regional configuration.
+      </p>
+
+      <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80 text-[11px] text-slate-200">
+        <div class="grid gap-0 md:grid-cols-2">
+          <div class="border-b border-slate-800/60 p-4 md:border-b-0 md:border-r">
+            <h3 class="mb-3 text-[10px] font-semibold uppercase tracking-wide text-cyan-300">
+              Airframe
+            </h3>
+            <dl class="space-y-1.5">
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Configuration</dt>
+                <dd>Hybrid VTOL / Fixed-wing</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Wingspan</dt>
+                <dd>3.0–3.5 m (configurable)</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">MTOW</dt>
+                <dd>16–18 kg (typical)</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Payload Capacity</dt>
+                <dd>Up to 4 kg</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Materials</dt>
+                <dd>Carbon composite, aerospace alloys</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="p-4">
+            <h3 class="mb-3 text-[10px] font-semibold uppercase tracking-wide text-cyan-300">
+              Performance
+            </h3>
+            <dl class="space-y-1.5">
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Endurance</dt>
+                <dd>Up to 8+ hours (payload dependent)</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Cruise Speed</dt>
+                <dd>65–80 knots</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Max Speed</dt>
+                <dd>~100 knots</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Operational Range</dt>
+                <dd>Up to 120 km link • extended via relay</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Ceiling</dt>
+                <dd>10,000+ ft AGL (regional limits apply)</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="border-t border-slate-800/60 p-4 md:border-t md:border-r">
+            <h3 class="mb-3 text-[10px] font-semibold uppercase tracking-wide text-cyan-300">
+              Command & Control
+            </h3>
+            <dl class="space-y-1.5">
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Link</dt>
+                <dd>Encrypted digital C2 & video</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Encryption</dt>
+                <dd>AES-256 with key rotation</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Modes</dt>
+                <dd>Manual, assisted, fully autonomous</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Mission Planning</dt>
+                <dd>Windows/Linux GCS, offline capable</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="border-t border-slate-800/60 p-4 md:border-t-0">
+            <h3 class="mb-3 text-[10px] font-semibold uppercase tracking-wide text-cyan-300">
+              Power & Logistics
+            </h3>
+            <dl class="space-y-1.5">
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Power</dt>
+                <dd>High-density Li-ion packs</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Battery Swap</dt>
+                <dd>Field-swappable in minutes</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Launch / Recovery</dt>
+                <dd>VTOL — no runway</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Ground Crew</dt>
+                <dd>2 operators (typical)</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION PROFILES -->
+  <section id="missions" class="border-b border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-6xl px-4 py-14">
+      <h2 class="text-xl font-semibold text-slate-50 sm:text-2xl">
+        Mission Profiles
+      </h2>
+      <p class="mt-1 text-[11px] text-slate-400">
+        Configurable packages for defense, public safety, and infrastructure customers.
+      </p>
+
+      <div class="mt-6 grid gap-6 md:grid-cols-3">
+        <div class="holo-card flex flex-col rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-cyan-300">
+            Defense & Border Security
+          </div>
+          <p class="mt-2 flex-1 text-[11px] text-slate-300">
+            Persistent ISR, border overwatch, convoy support, and reconnaissance in denied or contested terrain.
+          </p>
+          <ul class="mt-3 space-y-1 text-[10px] text-slate-400">
+            <li>• EO/IR ISR bundle</li>
+            <li>• Encrypted multi-stream video</li>
+            <li>• Onboard recording for debrief</li>
+          </ul>
+        </div>
+
+        <div class="holo-card flex flex-col rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-cyan-300">
+            Public Safety & Emergency
+          </div>
+          <p class="mt-2 flex-1 text-[11px] text-slate-300">
+            Wildfire monitoring, mass-gathering overwatch, missing-person search, flood and storm assessment.
+          </p>
+          <ul class="mt-3 space-y-1 text-[10px] text-slate-400">
+            <li>• Thermal search patterns</li>
+            <li>• Pre-built SAR flight plans</li>
+            <li>• Secure streaming to command posts</li>
+          </ul>
+        </div>
+
+        <div class="holo-card flex flex-col rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-cyan-300">
+            Infrastructure & Industry
+          </div>
+          <p class="mt-2 flex-1 text-[11px] text-slate-300">
+            Pipeline and powerline patrol, corridor mapping, offshore assets, and large-area inspection.
+          </p>
+          <ul class="mt-3 space-y-1 text-[10px] text-slate-400">
+            <li>• Mapping & LiDAR-ready</li>
+            <li>• Long-range corridor coverage</li>
+            <li>• Integration with existing GIS tools</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / CTA -->
+  <section id="contact" class="bg-slate-950">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <div class="grid gap-10 md:grid-cols-[1.1fr_1fr]">
+        <div>
+          <h2 class="text-xl font-semibold text-slate-50 sm:text-2xl">
+            Request a capability briefing or demo.
+          </h2>
+          <p class="mt-2 text-sm text-slate-300">
+            Use the form to initiate a discussion about agency requirements, evaluation programs,
+            or strategic procurement opportunities for the AERON VANTAGE X100 platform.
+          </p>
+          <ul class="mt-4 space-y-1 text-[11px] text-slate-400">
+            <li>• Government & defense programs</li>
+            <li>• Public safety & state agencies</li>
+            <li>• Critical infrastructure operators</li>
+          </ul>
+          <p class="mt-4 text-[10px] text-slate-500">
+            Note: All specifications and capabilities are subject to export controls, regulatory review,
+            and end-user verification.
+          </p>
+        </div>
+
+        <!-- Simple form (hook up to backend or form service later) -->
+        <form class="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/80 p-5 text-[11px]">
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-[10px] font-medium text-slate-300">Full Name</label>
+              <input
+                type="text"
+                class="w-full rounded-md border border-slate-700 bg-slate-950 px-2 py-1.5 text-[11px] text-slate-100 outline-none focus:border-cyan-400"
+                placeholder="Jane Doe"
+              />
+            </div>
+            <div>
+              <label class="mb-1 block text-[10px] font-medium text-slate-300">Organization</label>
+              <input
+                type="text"
+                class="w-full rounded-md border border-slate-700 bg-slate-950 px-2 py-1.5 text-[11px] text-slate-100 outline-none focus:border-cyan-400"
+                placeholder="Agency / Department / Company"
+              />
+            </div>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-[10px] font-medium text-slate-300">Email</label>
+              <input
+                type="email"
+                class="w-full rounded-md border border-slate-700 bg-slate-950 px-2 py-1.5 text-[11px] text-slate-100 outline-none focus:border-cyan-400"
+                placeholder="name@domain.gov"
+              />
+            </div>
+            <div>
+              <label class="mb-1 block text-[10px] font-medium text-slate-300">Phone</label>
+              <input
+                type="tel"
+                class="w-full rounded-md border border-slate-700 bg-slate-950 px-2 py-1.5 text-[11px] text-slate-100 outline-none focus:border-cyan-400"
+                placeholder="+1 (___) ___-____"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="mb-1 block text-[10px] font-medium text-slate-300">Interest Area</label>
+            <select
+              class="w-full rounded-md border border-slate-700 bg-slate-950 px-2 py-1.5 text-[11px] text-slate-100 outline-none focus:border-cyan-400"
+            >
+              <option>Defense / Military ISR</option>
+              <option>Border / Homeland Security</option>
+              <option>Public Safety / Emergency Management</option>
+              <option>Infrastructure / Energy / Utilities</option>
+              <option>Other / Strategic Partnership</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="mb-1 block text-[10px] font-medium text-slate-300">
+              Briefly describe your mission requirements
+            </label>
+            <textarea
+              rows="3"
+              class="w-full rounded-md border border-slate-700 bg-slate-950 px-2 py-1.5 text-[11px] text-slate-100 outline-none focus:border-cyan-400"
+              placeholder="Class of operations, region, typical mission duration, preferred payloads..."
+            ></textarea>
+          </div>
+
+          <button
+            type="button"
+            class="mt-2 w-full rounded-full bg-cyan-400 px-4 py-2 text-[11px] font-semibold text-slate-950 hover:bg-cyan-300 transition shadow-[0_0_25px_rgba(34,211,238,0.6)]"
+          >
+            Submit Inquiry
+          </button>
+
+          <p class="pt-1 text-[9px] text-slate-500">
+            By submitting, you consent to secure follow-up regarding VANTAGE X100 capabilities and availability.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800 bg-slate-950">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-[10px] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+      <div>© <span id="year"></span> AERON Systems. All rights reserved.</div>
+      <div class="flex flex-wrap gap-3">
+        <span>VANTAGE X100 VTOL ISR Platform</span>
+        <span>•</span>
+        <span>Government & enterprise customers</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
